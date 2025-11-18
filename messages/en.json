@@ -1,0 +1,87 @@
+{
+  "Header": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "process": "Process",
+    "technologies": "Technologies",
+    "contact": "Contact"
+  },
+  "homeSection": {
+    "title": "SweetSpot",
+    "typewriter": [
+      "We Build Your Digital Future",
+      "Making Ideas Come Alive",
+      "Turning Concepts Into Reality"
+    ],
+    "sentense": "We aim to deliver services that are high-performing, high-quality and efficient.",
+    "contact": "Contact Us"
+  },
+  "servicesSection": {
+    "title": "Our",
+    "webDevelopment": {
+      "title": "Web Development",
+      "description": "We build responsive and modern websites that are fast and scalable."
+    },
+    "mobileApps": {
+      "title": "Mobile Apps",
+      "description": "Creating intuitive mobile applications for iOS and Android platforms."
+    },
+    "customSoftware": {
+      "title": "Custom Software Solutions",
+      "description": "SweetSpot delivers custom software solutions tailored to your business needs."
+    },
+    "cloudComputing": {
+      "title": "Cloud Computing",
+      "description": "SweetSpot provides cloud computing to securely manage data."
+    },
+    "uiuxDesign": {
+      "title": "UI/UX Design",
+      "description": "Designing user-friendly interfaces and experiences for your products."
+    },
+    "chatbotsAssistants": {
+      "title": "Chatbots & Virtual Assistants",
+      "description": "SweetSpot creates chatbots and virtual assistants to improve interactions."
+    }
+  },
+  "aboutSection": {
+    "title": "Us",
+    "text": "We are a passionate team dedicated to providing innovative solutions that help\nbusinesses grow and succeed, with a focus on delivering high-quality services\ntailored to our clients' needs. Sweetspot is a specialized digital agency offering\nfully integrated digital services, accompanying startups and established businesses\nfrom concept to launch. We believe that true digital success is achieved only at the\nintersection of technology, design, and performance — the perfect balance we call the\nsweet spot in every project. Our mission is to simplify the digital journey and empower\nour clients to move forward with confidence through modern, intelligent, and market-driven\nsolutions built on a deep understanding of their goals and audience."
+  },
+  "processSection": {
+    "title": "Our",
+    "steps": [
+      { "title": "1. Planning", "desc": "Discovery Phase\nUX Research" },
+      { "title": "2. Design", "desc": "Wireframing\nPrototyping" },
+      { "title": "3. Development", "desc": "Front End\nBack End" },
+      { "title": "4. Testing", "desc": "Quality Assurance\nOptimization" },
+      { "title": "5. Launch", "desc": "Launch Your\nProject" },
+      { "title": "6. Support", "desc": "Ongoing Support\nMaintenance" }
+    ]
+  },
+  "tchnologiesSection": {
+    "title": "Our | Technology | Stack",
+    "text": "We use reliable, modern technologies to ensure high performance and scalability."
+  },
+  "contactSection": {
+    "title": "Us",
+    "text": "Let's Build Something Great Together",
+    "contactForm": {
+      "name": "Full Name",
+      "email": "Email",
+      "subject": "Subject (Optional)",
+      "message": "Message",
+      "send": "Send Message"
+    },
+    "contactInfo": {
+      "title": "Contact Information",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "city": "Damascus"
+    }
+  },
+  "footer": {
+    "text": "© 2025 SweetSpot. All rights reserved."
+  }
+}

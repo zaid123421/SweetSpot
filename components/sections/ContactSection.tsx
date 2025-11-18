@@ -13,6 +13,7 @@ import error from "../../public/error.gif";
 
 import Loading from "../Loading";
 import Modal from "../Modal";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function ContactSection({ id }: SectionProps) {
   const [isLoading, setIsLoading] = useState(false);
@@ -79,28 +80,48 @@ export default function ContactSection({ id }: SectionProps) {
     }
   };
 
+    const t = useTranslations("contactSection");
+    const locale = useLocale();
+
   return (
     <>
 
       <section
         id={id}
+        aria-label="Contact Section"
+        itemScope
+        itemType="https://schema.org/ContactPage"
         className="scroll-mt-16 lg:scroll-mt-0 min-h-screen flex flex-col items-center justify-center px-6 md:px-20 py-10"
       >
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800">
-          <span className="text-[#0AB3F6]">Contact</span> Us
-        </h1>
-        <p className="text-gray-500 font-semibold mb-8">Let&#39;s Build Something Great Together</p>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800 flex gap-4"
+        style={{
+          direction: locale === "ar" ? "rtl" : "ltr",
+        }}
+        >
+          <span className={`text-[#0AB3F6] ml-1 `}>
+            {locale === "en" ? "Contact" : "تواصلوا"}
+          </span>
+          {t(`title`)}
+        </h2>
+        <p className="text-gray-500 font-semibold mb-8">
+          {t("text")}
+        </p>
 
-        <div className="flex flex-col md:flex-row flex-wrap lg:flex-nowrap justify-between gap-8 w-full max-w-6xl">
+        <div className="flex flex-col md:flex-row flex-wrap lg:flex-nowrap justify-between gap-8 w-full max-w-6xl"
+          style={{
+            direction: locale === "ar" ? "rtl" : "ltr",
+          }}
+        >
 
           <form onSubmit={handleSubmit} className="rounded-xl flex flex-col gap-4 w-full">
 
-            <div className="flex flex-col md:flex-row">
+            <div className="flex flex-col md:flex-row md:gap-4"
+            >
               <input
                 required
                 type="text"
                 name="name"
-                placeholder="Name"
+                placeholder={t("contactForm.name")}
                 value={formData.name}
                 onChange={handleChange}
                 className="border-none outline-none p-3 rounded-lg w-full md:min-w-[300px] bg-gray-100"
@@ -109,17 +130,17 @@ export default function ContactSection({ id }: SectionProps) {
                 required
                 type="email"
                 name="email"
-                placeholder="Email"
+                placeholder={t("contactForm.email")}
                 value={formData.email}
                 onChange={handleChange}
-                className="border-none outline-none p-3 rounded-lg mt-3 w-full md:min-w-[300px] md:ml-5 md:mt-0 bg-gray-100"
+                className="border-none outline-none p-3 rounded-lg mt-3 w-full md:min-w-[300px] md:mt-0 bg-gray-100"
               />
             </div>
 
             <input
               type="text"
               name="subject"
-              placeholder="Subject (Optional)"
+              placeholder={t("contactForm.subject")}
               value={formData.subject}
               onChange={handleChange}
               className="border-none outline-none p-3 rounded-lg bg-gray-100"
@@ -128,7 +149,7 @@ export default function ContactSection({ id }: SectionProps) {
             <textarea
               required
               name="message"
-              placeholder="Message"
+              placeholder={t("contactForm.message")}
               value={formData.message}
               onChange={handleChange}
               className="border-none outline-none p-3 rounded-lg resize-none bg-gray-100"
@@ -139,35 +160,40 @@ export default function ContactSection({ id }: SectionProps) {
               type="submit"
               className="w-[200px] bg-[#0AB3F6] border-[2px] border-[#0AB3F6] text-white px-6 py-3 rounded-lg shadow hover:bg-transparent hover:text-black transition-colors duration-300 cursor-pointer"
             >
-              Send Message
+              {t("contactForm.send")}
             </button>
 
           </form>
 
           <div className="w-full flex flex-col">
-            <p className="text-xl md:text-2xl font-bold">Contact Information:</p>
+            <p className="text-xl md:text-2xl font-bold">{t("contactInfo.title")}</p>
 
-            <div className="flex items-center mt-5">
-              <FaPhoneAlt className="text-3xl mr-5 text-[#0AB3F6]" />
+            <div className="flex items-center mt-5 gap-5">
+              <FaPhoneAlt className="text-3xl text-[#0AB3F6]"/>
               <div>
-                <h4 className="text-xl font-semibold">Phone:</h4>
-                <p className="font-medium text-gray-500">+963 994 650 249</p>
+                <h4 className="text-xl font-semibold">{t("contactInfo.phone")}</h4>
+                <p
+                  className="font-medium text-gray-500"
+                  dir="ltr"
+                >
+                  +963 994 650 249
+                </p>
               </div>
             </div>
 
-            <div className="flex items-center mt-5">
-              <MdEmail className="text-3xl mr-5 text-[#0AB3F6]" />
+            <div className="flex items-center mt-5 gap-5">
+              <MdEmail className="text-3xl text-[#0AB3F6]" />
               <div>
-                <h4 className="text-xl font-semibold">Email:</h4>
+                <h4 className="text-xl font-semibold">{t("contactInfo.email")}</h4>
                 <p className="font-medium text-gray-500">info@sweetspotech.com</p>
               </div>
             </div>
 
-            <div className="flex items-center mt-5">
-              <FaLocationDot className="text-3xl mr-5 text-[#0AB3F6]" />
+            <div className="flex items-center mt-5 gap-5">
+              <FaLocationDot className="text-3xl text-[#0AB3F6]" />
               <div>
-                <h4 className="text-xl font-semibold">Address:</h4>
-                <p className="font-medium text-gray-500">Damascus</p>
+                <h4 className="text-xl font-semibold">{t("contactInfo.address")}</h4>
+                <p className="font-medium text-gray-500">{t("contactInfo.city")}</p>
               </div>
             </div>
           </div>

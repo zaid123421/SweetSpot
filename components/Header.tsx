@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 type Props = {
   activeSection: string;
@@ -11,20 +13,28 @@ type Props = {
 export default function Header({ activeSection }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lang, setLang] = useState<"EN" | "AR">("EN");
+
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const t = useTranslations("Header");
+  const sections = ["home", "services", "about", "process", "technologies", "contact"];
+
+  const toggleLang = () => {
+    const nextLocale = locale === "en" ? "ar" : "en";
+    const hashIndex = location.href.indexOf("#");
+    const hash = hashIndex !== -1 ? location.href.substring(hashIndex) : "";
+    const newPath = pathname.replace(/^\/(en|ar)/, `/${nextLocale}`);
+    router.replace(`${newPath}${hash}`, { scroll: false });
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-
     handleScroll();
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const sections = ["home","services","about","process","technologies","contact"];
-
-  const toggleLang = () => setLang((prev) => (prev === "EN" ? "AR" : "EN"));
 
   return (
     <header
@@ -44,7 +54,7 @@ export default function Header({ activeSection }: Props) {
             height={150}
             priority
             placeholder="blur"
-            blurDataURL={scrolled ? "/SweetSpot logo-01.webp" : "/SweetSpot logo-03.webp"}
+            blurDataURL={scrolled ? "/SweetSpot-logo-01.webp" : "/SweetSpot-logo-03.webp"}
             className="transition-transform duration-500"
           />
         </div>
@@ -71,7 +81,7 @@ export default function Header({ activeSection }: Props) {
                   hover:text-[#0AB3F6]
                 `}
               >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
+                {t(section)}
               </a>
             );
           })}
@@ -80,16 +90,12 @@ export default function Header({ activeSection }: Props) {
           <button
             onClick={toggleLang}
             className={`
-              border border-[2px] rounded-2xl p-2 text-xs font-medium transition-all cursor-pointer bg-[#0AB3F6] duration-300
-              border-[#0AB3F6] text-white hover:bg-transparent 
-              ${
-                scrolled
-                  ? "hover:text-black"
-                  : "hover:text-white"
-              }
+              border border-[2px] rounded-2xl p-2 text-xs font-medium transition-all cursor-pointer
+              bg-[#0AB3F6] duration-300 border-[#0AB3F6] hover:bg-transparent
+              text-white hover:text-[#0AB3F6]
             `}
           >
-            {lang}
+            {locale === "en" ? "AR" : "EN"}
           </button>
         </div>
 
@@ -97,16 +103,12 @@ export default function Header({ activeSection }: Props) {
         <div className="md:hidden relative">
           {menuOpen ? (
             <LuX
-              className={`text-3xl cursor-pointer transition-colors ${
-                scrolled ? "text-black" : "text-white"
-              }`}
+              className={`text-3xl cursor-pointer transition-colors ${scrolled ? "text-black" : "text-white"}`}
               onClick={() => setMenuOpen(false)}
             />
           ) : (
             <LuMenu
-              className={`text-3xl cursor-pointer transition-colors ${
-                scrolled ? "text-black" : "text-white"
-              }`}
+              className={`text-3xl cursor-pointer transition-colors ${scrolled ? "text-black" : "text-white"}`}
               onClick={() => setMenuOpen(true)}
             />
           )}
@@ -138,7 +140,7 @@ export default function Header({ activeSection }: Props) {
                 }}
                 className="cursor-pointer border border-white rounded-md text-center text-sm hover:bg-white hover:text-[#0AB3F6] transition-all"
               >
-                {lang}
+                {locale === "en" ? "AR" : "EN"}
               </button>
             </div>
           )}

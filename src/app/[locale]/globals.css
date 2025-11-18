@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-body {
+.en {
   font-family: 'Raleway', sans-serif;
-  font-feature-settings: "lnum";
+}
+
+.ar {
+  font-family: 'Cairo', sans-serif;
 }
 
 .skewed-bg {

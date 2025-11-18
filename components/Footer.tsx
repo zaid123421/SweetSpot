@@ -4,11 +4,20 @@ import Image from "next/image";
 
 import { links } from "@/data/social_links";
 import SocialLink from "./SocialLink";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Footer() {
 
+  const t = useTranslations("footer");
+  const locale = useLocale();
+
   return (
-    <footer className="relative pt-[200px] overflow-hidden">
+    <footer
+      className="relative pt-[200px] overflow-hidden"
+      style={{
+          direction: locale === "ar" ? "rtl" : "ltr",
+      }}
+    >
 
       <div className="skewed-reversed"></div>
 
@@ -33,7 +42,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-white/70 mt-5 font-medium px-5 text-center">&copy; 2025 SweetSpot. All rights reserved.</p>
+        <p className="text-white/70 mt-5 font-medium px-5 text-center">
+          {t(`text`)}
+        </p>
 
       </div>
 
