@@ -1,16 +1,8 @@
-import Script from "next/script";
-import "./globals.css";
-import { Raleway } from "next/font/google";
-
-const raleway = Raleway({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-});
+import { ReactNode } from "react";
 
 export const metadata = {
   title: "SweetSpot Tech",
-  description:
-    "SweetSpot aims to deliver high-performing, high-quality, and efficient services for an exceptional user experience.",
+  description: "SweetSpot aims to deliver innovative, high-performing, high-quality, and efficient services for an exceptional user experience.",
   keywords: [
     "sweetspot",
     "sweetspot tech",
@@ -27,9 +19,12 @@ export const metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  icons: [
+    { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    { url: "/favicon-64x64.png", sizes: "64x64", type: "image/png" },
+  ],
   other: {
     "application/ld+json": JSON.stringify([
       {
@@ -43,88 +38,15 @@ export const metadata = {
           "query-input": "required name=search_term_string",
         },
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "SweetSpot Tech",
-        "url": "https://sweetspotech.com",
-        "logo": "https://sweetspotech.com/favicon.ico"
-      }
     ]),
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        {/* Icon For google search engine */}
-        <link
-          rel="icon"
-          href="/SweetSpot-logo-08.ico"
-          sizes="16x16"
-          type="image/x-icon"
-        />
-        {/* Structured Data for Navigation */}
-        <Script
-          id="site-navigation-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "itemListElement": [
-                {
-                  "@type": "SiteNavigationElement",
-                  "name": "Home",
-                  "url": "https://sweetspotech.com/#home",
-                },
-                {
-                  "@type": "SiteNavigationElement",
-                  "name": "Services",
-                  "url": "https://sweetspotech.com/#services",
-                },
-                {
-                  "@type": "SiteNavigationElement",
-                  "name": "Technologies",
-                  "url": "https://sweetspotech.com/#technologies",
-                },
-                {
-                  "@type": "SiteNavigationElement",
-                  "name": "About",
-                  "url": "https://sweetspotech.com/#about",
-                },
-                {
-                  "@type": "SiteNavigationElement",
-                  "name": "Contact",
-                  "url": "https://sweetspotech.com/#contact",
-                },
-              ],
-            }),
-          }}
-        />
-      </head>
-      <body className={raleway.className}>
+    <html suppressHydrationWarning>
+      <body>
         {children}
-
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-HPJ6PT1DC1"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-HPJ6PT1DC1');
-          `}
-        </Script>
       </body>
     </html>
   );

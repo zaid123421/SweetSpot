@@ -1,0 +1,97 @@
+{
+  "header": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About Us",
+    "process": "Our Process",
+    "technologies": "Technologies",
+    "contact": "Contact"
+  },
+  "home": {
+    "typewriter": [
+      "We Build Your Digital Future", 
+      "Making Ideas Come Alive", 
+      "Turning Concepts Into Reality"
+    ],
+    "description": "We aim to deliver services that are high-performing, high-quality and efficient.",
+    "contactBtn": "Contact Us"
+  },
+  "services": {
+    "titleFirst": "Our",
+    "titleSecond": "Services",
+    "items": {
+      "web": {
+        "title": "Web Development",
+        "description": "Building responsive and high-performing websites."
+      },
+      "uiux": {
+        "title": "UI/UX Design",
+        "description": "Creating intuitive and beautiful user interfaces."
+      },
+      "mobile": {
+        "title": "Mobile Apps",
+        "description": "Developing cross-platform mobile applications."
+      },
+      "custom_software": {
+        "title": "Custom Software Solutions",
+        "description": "SweetSpot delivers custom software solutions tailored to your business needs."
+      },
+      "cloud": {
+        "title": "Cloud Computing",
+        "description": "SweetSpot provides cloud computing to securely manage data."
+      },
+      "chatbots": {
+        "title": "Chatbots & Virtual Assistants",
+        "description": "SweetSpot creates chatbots and virtual assistants to improve interactions."
+      }
+    }
+  },
+  "about": {
+    "titleFirst": "About",
+    "titleSecond": "Us",
+    "description": "We are a passionate team dedicated to providing innovative solutions that help businesses grow and succeed, with a focus on delivering high-quality services tailored to our clients' needs. Sweetspot is a specialized digital agency offering fully integrated digital services, accompanying startups and established businesses from concept to launch. We believe that true digital success is achieved only at the intersection of technology, design, and performance — the perfect balance we call the sweet spot in every project. Our mission is to simplify the digital journey and empower our clients to move forward with confidence through modern, intelligent, and market-driven solutions built on a deep understanding of their goals and audience."
+  },
+  "process": {
+    "titleFirst": "Our",
+    "titleSecond": "Process",
+    "steps": {
+      "planning": { "title": "1. Planning", "desc": "Discovery Phase & UX Research" },
+      "design": { "title": "2. Design", "desc": "Wireframing & Prototyping" },
+      "development": { "title": "3. Development", "desc": "Front End & Back End" },
+      "testing": { "title": "4. Testing", "desc": "Quality Assurance & Optimization" },
+      "launch": { "title": "5. Launch", "desc": "Launch Your Project" },
+      "support": { "title": "6. Support", "desc": "Ongoing Support & Maintenance" }
+    }
+  },
+  "technologies": {
+    "titleFirst": "Our",
+    "titleSecond": "Technology Stack",
+    "description": "We use reliable, modern technologies to ensure high performance and scalability."
+  },
+  "contact": {
+    "titleFirst": "Contact",
+    "titleSecond": "Us",
+    "subtitle": "Let's Build Something Great Together",
+    "form": {
+      "placeholders": {
+        "name": "Name",
+        "email": "Email",
+        "subject": "Subject (Optional)",
+        "message": "Message"
+      },
+      "button": "Send Message",
+      "successMessage": "Thank you for reaching out! Our team will contact you shortly.",
+      "errorMessage": "Something went wrong, please try again later."
+    },
+    "info": {
+      "title": "Contact Information:",
+      "phone": "Phone:",
+      "email": "Email:",
+      "address": "Address:",
+      "city": "Damascus, Syria"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  }
+}

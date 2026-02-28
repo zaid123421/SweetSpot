@@ -1,10 +1,15 @@
 'use client';
 
-import { SectionProps } from "@/types/sections";
+import { Dictionary } from "@/lib/dictionary";
 import TechnologyCard from "@/components/TechnologyCard";
 import { technologies } from "@/data/technologies";
 
-export default function TechnologiesSection({ id }: SectionProps) {
+interface TechnologiesSectionProps {
+  id: string;
+  dict: Dictionary["technologies"];
+}
+
+export default function TechnologiesSection({ id, dict }: TechnologiesSectionProps) {
   return (
     <section
       id={id}
@@ -12,10 +17,10 @@ export default function TechnologiesSection({ id }: SectionProps) {
     >
       <div className="text-white text-center flex flex-col items-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-8">
-          Our <span className="text-[#6ce9f8]">Technology</span> Stack
+          {dict.titleFirst} <span className="text-[#6ce9f8]">{dict.titleSecond}</span>
         </h1>
         <p className="max-w-[450px] font-semibold">
-          We use reliable, modern technologies to ensure high performance and scalability.
+          {dict.description}
         </p>
       </div>
 
