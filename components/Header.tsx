@@ -105,7 +105,11 @@ export default function Header({ activeSection, dict, lang }: Props) {
 
           {/* Dropdown Menu */}
           {menuOpen && (
-            <div className="absolute right-0 mt-4 w-52 bg-gradient-to-br from-[#0AB3F6] to-[#1B1198] rounded-2xl shadow-xl p-4 flex flex-col gap-3 text-white text-lg">
+            <div className={`
+              absolute mt-4 w-52 bg-gradient-to-br from-[#0AB3F6] to-[#1B1198] 
+              rounded-2xl shadow-xl p-4 flex flex-col gap-3 text-white text-lg
+              ${lang === "ar" ? "-left-0" : "right-0"} 
+            `}>
               {sections.map((section) => (
                 <a
                   key={section.id}
