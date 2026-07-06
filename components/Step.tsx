@@ -4,7 +4,7 @@ import React from "react";
 type StepProps = {
   Icon: React.ElementType;
   title: string;
-  desc?: string; // تم التعديل إلى string
+  desc?: string;
   x?: number;
   y?: number;
   isMobile?: boolean;

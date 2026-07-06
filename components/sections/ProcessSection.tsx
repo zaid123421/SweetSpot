@@ -33,7 +33,7 @@ export default function ProcessSection({ id, dict }: ProcessSectionProps) {
       </h1>
 
       <div className={`${isMobile ? "grid grid-cols-2 gap-6" : "relative mt-2 w-[80vw] max-w-[500px] h-[80vw] max-h-[500px] hidden sm:block"}`}>
-        
+
         {!isMobile && (
           <>
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">

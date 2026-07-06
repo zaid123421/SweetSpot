@@ -1,7 +1,7 @@
 'use client';
 
 import ServiceCard from "../ServiceCard";
-import { servicesData } from "@/data/services"; 
+import { servicesData } from "@/data/services";
 import { Dictionary } from "@/lib/dictionary";
 
 interface ServicesSectionProps {
@@ -23,10 +23,8 @@ export default function ServicesSection({ id, dict }: ServicesSectionProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
         {servicesData.map((service, index) => {
-          // 2. محاولة جلب الترجمة
           const translation = dict.items[service.id as keyof typeof dict.items];
 
-          // 3. فحص: إذا كانت الترجمة مفقودة لهذا الـ ID، لا ترسم الكرت لتجنب الخطأ
           if (!translation) {
             console.warn(`Translation missing for ID: ${service.id}`);
             return null;

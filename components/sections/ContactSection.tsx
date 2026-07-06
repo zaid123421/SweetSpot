@@ -92,7 +92,7 @@ export default function ContactSection({ id, dict }: ContactSectionProps) {
         <p className="text-gray-500 font-semibold mb-8 text-center">{dict.subtitle}</p>
 
         <div className="flex flex-col md:flex-row flex-wrap lg:flex-nowrap justify-between gap-12 w-full max-w-6xl">
-          
+
           {/* Form */}
           <form onSubmit={handleSubmit} className="rounded-xl flex flex-col gap-4 w-full order-2 md:order-1">
             <div className="flex flex-col md:flex-row gap-4">

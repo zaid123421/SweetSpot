@@ -40,8 +40,8 @@ export default function Footer({ dict, lang }: FooterProps) {
           ))}
         </div>
 
-        <p 
-          className="text-white/70 mt-5 font-medium px-5 text-center" 
+        <p
+          className="text-white/70 mt-5 font-medium px-5 text-center"
           dir="ltr"
         >
           <span dir="ltr">© {currentYear} SweetSpot</span>
