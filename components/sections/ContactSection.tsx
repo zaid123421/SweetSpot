@@ -1,21 +1,24 @@
 'use client';
 
-import { SectionProps } from "@/types/sections";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
-
 import { useEffect, useState } from "react";
 import { StaticImageData } from "next/image";
+import { Dictionary } from "@/lib/dictionary";
 
 import successImage from "../../public/success.gif";
 import error from "../../public/error.gif";
 
 import Loading from "../Loading";
 import Modal from "../Modal";
-import { useLocale, useTranslations } from "next-intl";
 
-export default function ContactSection({ id }: SectionProps) {
+interface ContactSectionProps {
+  id: string;
+  dict: Dictionary["contact"];
+}
+
+export default function ContactSection({ id, dict }: ContactSectionProps) {
   const [isLoading, setIsLoading] = useState(false);
 
   type ModalType = {
@@ -64,14 +67,14 @@ export default function ContactSection({ id }: SectionProps) {
       if (response.ok) {
         setModal({
           isOpen: true,
-          message: "Thank you for reaching out! Our team will contact you shortly.",
+          message: dict.form.successMessage,
           image: successImage,
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setModal({
           isOpen: true,
-          message: "Something went wrong, please try again later.",
+          message: dict.form.errorMessage,
           image: error,
         });
       }
@@ -80,120 +83,97 @@ export default function ContactSection({ id }: SectionProps) {
     }
   };
 
-    const t = useTranslations("contactSection");
-    const locale = useLocale();
-
   return (
     <>
+      <section id={id} className="scroll-mt-16 lg:scroll-mt-0 min-h-screen flex flex-col items-center justify-center px-6 md:px-20 py-10">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800 text-center">
+          <span className="text-[#0AB3F6]">{dict.titleFirst}</span> {dict.titleSecond}
+        </h1>
+        <p className="text-gray-500 font-semibold mb-8 text-center">{dict.subtitle}</p>
 
-      <section
-        id={id}
-        aria-label="Contact Section"
-        itemScope
-        itemType="https://schema.org/ContactPage"
-        className="scroll-mt-16 lg:scroll-mt-0 min-h-screen flex flex-col items-center justify-center px-6 md:px-20 py-10"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-800 flex gap-4"
-        style={{
-          direction: locale === "ar" ? "rtl" : "ltr",
-        }}
-        >
-          <span className={`text-[#0AB3F6] ml-1 `}>
-            {locale === "en" ? "Contact" : "تواصلوا"}
-          </span>
-          {t(`title`)}
-        </h2>
-        <p className="text-gray-500 font-semibold mb-8">
-          {t("text")}
-        </p>
-
-        <div className="flex flex-col md:flex-row flex-wrap lg:flex-nowrap justify-between gap-8 w-full max-w-6xl"
-          style={{
-            direction: locale === "ar" ? "rtl" : "ltr",
-          }}
-        >
-
-          <form onSubmit={handleSubmit} className="rounded-xl flex flex-col gap-4 w-full">
-
-            <div className="flex flex-col md:flex-row md:gap-4"
-            >
+        <div className="flex flex-col md:flex-row flex-wrap lg:flex-nowrap justify-between gap-12 w-full max-w-6xl">
+          
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="rounded-xl flex flex-col gap-4 w-full order-2 md:order-1">
+            <div className="flex flex-col md:flex-row gap-4">
               <input
                 required
                 type="text"
                 name="name"
-                placeholder={t("contactForm.name")}
+                placeholder={dict.form.placeholders.name}
                 value={formData.name}
                 onChange={handleChange}
-                className="border-none outline-none p-3 rounded-lg w-full md:min-w-[300px] bg-gray-100"
+                className="border-none outline-none p-3 rounded-lg w-full bg-gray-100 focus:ring-2 focus:ring-[#0AB3F6]/50"
               />
               <input
                 required
                 type="email"
                 name="email"
-                placeholder={t("contactForm.email")}
+                placeholder={dict.form.placeholders.email}
                 value={formData.email}
                 onChange={handleChange}
-                className="border-none outline-none p-3 rounded-lg mt-3 w-full md:min-w-[300px] md:mt-0 bg-gray-100"
+                className="border-none outline-none p-3 rounded-lg w-full bg-gray-100 focus:ring-2 focus:ring-[#0AB3F6]/50"
               />
             </div>
 
             <input
               type="text"
               name="subject"
-              placeholder={t("contactForm.subject")}
+              placeholder={dict.form.placeholders.subject}
               value={formData.subject}
               onChange={handleChange}
-              className="border-none outline-none p-3 rounded-lg bg-gray-100"
+              className="border-none outline-none p-3 rounded-lg bg-gray-100 focus:ring-2 focus:ring-[#0AB3F6]/50"
             />
 
             <textarea
               required
               name="message"
-              placeholder={t("contactForm.message")}
+              placeholder={dict.form.placeholders.message}
               value={formData.message}
               onChange={handleChange}
-              className="border-none outline-none p-3 rounded-lg resize-none bg-gray-100"
+              className="border-none outline-none p-3 rounded-lg resize-none bg-gray-100 focus:ring-2 focus:ring-[#0AB3F6]/50"
               rows={5}
             />
 
             <button
               type="submit"
-              className="w-[200px] bg-[#0AB3F6] border-[2px] border-[#0AB3F6] text-white px-6 py-3 rounded-lg shadow hover:bg-transparent hover:text-black transition-colors duration-300 cursor-pointer"
+              className="w-[200px] bg-[#0AB3F6] border-[2px] border-[#0AB3F6] text-white px-6 py-3 rounded-lg shadow hover:bg-transparent hover:text-black transition-all duration-300 cursor-pointer font-bold"
             >
-              {t("contactForm.send")}
+              {dict.form.button}
             </button>
-
           </form>
 
-          <div className="w-full flex flex-col">
-            <p className="text-xl md:text-2xl font-bold">{t("contactInfo.title")}</p>
+          {/* Info Side */}
+          <div className="w-full flex flex-col order-1 md:order-2">
+            <p className="text-xl md:text-2xl font-bold mb-6">{dict.info.title}</p>
 
-            <div className="flex items-center mt-5 gap-5">
-              <FaPhoneAlt className="text-3xl text-[#0AB3F6]"/>
+            <div className="flex items-center mt-5 group">
+              <div className="w-12 h-12 flex items-center justify-center bg-[#0AB3F6]/10 rounded-full mr-4 ml-4 group-hover:bg-[#0AB3F6] group-hover:text-white transition-colors duration-300 text-[#0AB3F6]">
+                <FaPhoneAlt className="text-xl" />
+              </div>
               <div>
-                <h4 className="text-xl font-semibold">{t("contactInfo.phone")}</h4>
-                <p
-                  className="font-medium text-gray-500"
-                  dir="ltr"
-                >
-                  +963 994 650 249
-                </p>
+                <h4 className="text-lg font-semibold">{dict.info.phone}</h4>
+                <p dir="ltr" className="font-medium text-gray-500 text-left">+963 994 650 249</p>
               </div>
             </div>
 
-            <div className="flex items-center mt-5 gap-5">
-              <MdEmail className="text-3xl text-[#0AB3F6]" />
+            <div className="flex items-center mt-5 group">
+              <div className="w-12 h-12 flex items-center justify-center bg-[#0AB3F6]/10 rounded-full mr-4 ml-4 group-hover:bg-[#0AB3F6] group-hover:text-white transition-colors duration-300 text-[#0AB3F6]">
+                <MdEmail className="text-xl" />
+              </div>
               <div>
-                <h4 className="text-xl font-semibold">{t("contactInfo.email")}</h4>
+                <h4 className="text-lg font-semibold">{dict.info.email}</h4>
                 <p className="font-medium text-gray-500">info@sweetspotech.com</p>
               </div>
             </div>
 
-            <div className="flex items-center mt-5 gap-5">
-              <FaLocationDot className="text-3xl text-[#0AB3F6]" />
+            <div className="flex items-center mt-5 group">
+              <div className="w-12 h-12 flex items-center justify-center bg-[#0AB3F6]/10 rounded-full mr-4 ml-4 group-hover:bg-[#0AB3F6] group-hover:text-white transition-colors duration-300 text-[#0AB3F6]">
+                <FaLocationDot className="text-xl" />
+              </div>
               <div>
-                <h4 className="text-xl font-semibold">{t("contactInfo.address")}</h4>
-                <p className="font-medium text-gray-500">{t("contactInfo.city")}</p>
+                <h4 className="text-lg font-semibold">{dict.info.address}</h4>
+                <p className="font-medium text-gray-500">{dict.info.city}</p>
               </div>
             </div>
           </div>
@@ -202,7 +182,6 @@ export default function ContactSection({ id }: SectionProps) {
 
       {isLoading && <Loading />}
       {modal.isOpen && <Modal message={modal.message} imageSrc={modal.image} />}
-
     </>
   );
 }

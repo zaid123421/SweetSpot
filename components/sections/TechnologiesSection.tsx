@@ -1,42 +1,26 @@
 'use client';
 
-import { SectionProps } from "@/types/sections";
+import { Dictionary } from "@/lib/dictionary";
 import TechnologyCard from "@/components/TechnologyCard";
 import { technologies } from "@/data/technologies";
-import { useLocale, useTranslations } from "next-intl";
 
-export default function TechnologiesSection({ id }: SectionProps) {
+interface TechnologiesSectionProps {
+  id: string;
+  dict: Dictionary["technologies"];
+}
 
-  const t = useTranslations("tchnologiesSection");
-  const locale = useLocale();
-
+export default function TechnologiesSection({ id, dict }: TechnologiesSectionProps) {
   return (
     <section
       id={id}
-      aria-label="Technologies Section"
-      itemScope
-      itemType="https://schema.org/TechArticle"
       className="relative scroll-mt-16 lg:scroll-mt-0 min-h-screen flex flex-col items-center justify-center px-6 md:px-20 pt-10 pb-20 bg-gradient-to-tr from-[#0A1523] via-[#122B46] to-[#1D3A5F]"
     >
       <div className="text-white text-center flex flex-col items-center">
-        <h2 className="text-4xl md:text-5xl font-bold mb-8">
-          {t("title")
-            .split("|")
-            .map((part, index) =>
-              index === 1 ? (
-                <span key={index} className="text-[#6ce9f8] mx-2">{part}</span>
-              ) : (
-                <span key={index}>{part.trim()}</span>
-              )
-            )
-          }
-        </h2>
-        <p
-          className="max-w-[450px] font-semibold"
-          style={{
-            direction: locale === "ar" ? "rtl" : "ltr",
-          }}>
-          {t(`text`)}
+        <h1 className="text-4xl md:text-5xl font-bold mb-8">
+          {dict.titleFirst} <span className="text-[#6ce9f8]">{dict.titleSecond}</span>
+        </h1>
+        <p className="max-w-[450px] font-semibold">
+          {dict.description}
         </p>
       </div>
 
